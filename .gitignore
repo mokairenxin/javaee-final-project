@@ -1,0 +1,35 @@
+# Java
+target/
+build/
+.gradle/
+out/
+*.class
+*.war
+*.ear
+
+# Frontend
+node_modules/
+dist/
+coverage/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

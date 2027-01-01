@@ -168,9 +168,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.collectionVariables.set(\"userId\", String(data.id));",
+                  "    pm.collectionVariables.set(\"userId\", String(payload.id));",
                   "}"
                 ]
               }
@@ -221,7 +221,7 @@
                   "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(409));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -271,10 +271,10 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"核对登录角色及令牌\", () => pm.expect(data.user.role === 0 && typeof data.token === \"string\" && data.token.length > 0).to.equal(true));",
-                  "    pm.collectionVariables.set(\"studentToken\", String(data.token));",
+                  "    pm.test(\"核对登录角色及令牌\", () => pm.expect(payload.user.role === 0 && typeof payload.token === \"string\" && payload.token.length > 0).to.equal(true));",
+                  "    pm.collectionVariables.set(\"studentToken\", String(payload.token));",
                   "}"
                 ]
               }
@@ -318,9 +318,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"仅普通用户\", () => pm.expect(data.role === 0 && data.username === pm.collectionVariables.get(\"demoStudent\")).to.equal(true));",
+                  "    pm.test(\"仅普通用户\", () => pm.expect(payload.role === 0 && payload.username === pm.collectionVariables.get(\"demoStudent\")).to.equal(true));",
                   "}"
                 ]
               }
@@ -378,7 +378,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -440,9 +440,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.collectionVariables.set(\"imageKey\", String(data.avatarUrl.split(\"/\").pop()));",
+                  "    pm.collectionVariables.set(\"imageKey\", String(payload.avatarUrl.split(\"/\").pop()));",
                   "}"
                 ]
               }
@@ -530,7 +530,7 @@
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(403));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -572,7 +572,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -644,7 +644,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -687,10 +687,10 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"至少有一件可借\", () => pm.expect(data.available >= 1).to.equal(true));",
-                  "    pm.collectionVariables.set(\"available\", String(data.available));",
+                  "    pm.test(\"至少有一件可借\", () => pm.expect(payload.available >= 1).to.equal(true));",
+                  "    pm.collectionVariables.set(\"available\", String(payload.available));",
                   "}"
                 ]
               }
@@ -747,10 +747,10 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"核对登录角色及令牌\", () => pm.expect(data.user.role === 1 && typeof data.token === \"string\" && data.token.length > 0).to.equal(true));",
-                  "    pm.collectionVariables.set(\"adminToken\", String(data.token));",
+                  "    pm.test(\"核对登录角色及令牌\", () => pm.expect(payload.user.role === 1 && typeof payload.token === \"string\" && payload.token.length > 0).to.equal(true));",
+                  "    pm.collectionVariables.set(\"adminToken\", String(payload.token));",
                   "}"
                 ]
               }
@@ -811,7 +811,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -867,7 +867,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -909,9 +909,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    const created=data.find(c=>c.name === \"联调\" + pm.collectionVariables.get(\"runId\"));",
+                  "    const created=payload.find(c=>c.name === \"联调\" + pm.collectionVariables.get(\"runId\"));",
                   "    pm.collectionVariables.set(\"categoryId\", String(created.id));",
                   "}"
                 ]
@@ -956,7 +956,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -1013,7 +1013,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -1069,9 +1069,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.collectionVariables.set(\"itemId\", String(data.id));",
+                  "    pm.collectionVariables.set(\"itemId\", String(payload.id));",
                   "}"
                 ]
               }
@@ -1129,9 +1129,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"数量同步\", () => pm.expect(data.total === 8 && data.available === 8).to.equal(true));",
+                  "    pm.test(\"数量同步\", () => pm.expect(payload.total === 8 && payload.available === 8).to.equal(true));",
                   "}"
                 ]
               }
@@ -1195,7 +1195,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -1238,7 +1238,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -1300,7 +1300,7 @@
                   "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(400));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -1356,9 +1356,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.collectionVariables.set(\"draftId\", String(data.id));",
+                  "    pm.collectionVariables.set(\"draftId\", String(payload.id));",
                   "}"
                 ]
               }
@@ -1402,7 +1402,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -1458,9 +1458,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.collectionVariables.set(\"cancelId\", String(data.id));",
+                  "    pm.collectionVariables.set(\"cancelId\", String(payload.id));",
                   "}"
                 ]
               }
@@ -1519,9 +1519,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"借用状态为 CANCELLED\", () => pm.expect(data.status === \"CANCELLED\").to.equal(true));",
+                  "    pm.test(\"借用状态为 CANCELLED\", () => pm.expect(payload.status === \"CANCELLED\").to.equal(true));",
                   "}"
                 ]
               }
@@ -1578,9 +1578,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.collectionVariables.set(\"rejectId\", String(data.id));",
+                  "    pm.collectionVariables.set(\"rejectId\", String(payload.id));",
                   "}"
                 ]
               }
@@ -1637,10 +1637,10 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"借用状态为 PENDING\", () => pm.expect(data.status === \"PENDING\").to.equal(true));",
-                  "    pm.collectionVariables.set(\"loanId\", String(data.id));",
+                  "    pm.test(\"借用状态为 PENDING\", () => pm.expect(payload.status === \"PENDING\").to.equal(true));",
+                  "    pm.collectionVariables.set(\"loanId\", String(payload.id));",
                   "}"
                 ]
               }
@@ -1698,7 +1698,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -1767,7 +1767,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -1835,10 +1835,10 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    const mine = data.list.find(row => String(row.id) === pm.collectionVariables.get(\"loanId\"));",
-                  "    pm.test(\"每条记录均属于本人\", () => pm.expect(data.list.every(row => String(row.userId) === pm.collectionVariables.get(\"userId\"))).to.equal(true));",
+                  "    const mine = payload.list.find(row => String(row.id) === pm.collectionVariables.get(\"loanId\"));",
+                  "    pm.test(\"每条记录均属于本人\", () => pm.expect(payload.list.every(row => String(row.userId) === pm.collectionVariables.get(\"userId\"))).to.equal(true));",
                   "    pm.test(\"返回器材和借用人信息\", () => pm.expect(!!mine && mine.equipment.code === \"CAM-01\" && mine.user.username === pm.collectionVariables.get(\"demoStudent\")).to.equal(true));",
                   "    if (mine && mine.attachments.length) pm.collectionVariables.set(\"fileId\", String(mine.attachments[0].id));",
                   "}"
@@ -1951,7 +1951,7 @@
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(403));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -2017,7 +2017,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -2075,7 +2075,7 @@
                   "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(400));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -2133,9 +2133,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"借用状态为 REJECTED\", () => pm.expect(data.status === \"REJECTED\").to.equal(true));",
+                  "    pm.test(\"借用状态为 REJECTED\", () => pm.expect(payload.status === \"REJECTED\").to.equal(true));",
                   "}"
                 ]
               }
@@ -2194,9 +2194,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"借用状态为 BORROWED\", () => pm.expect(data.status === \"BORROWED\").to.equal(true));",
+                  "    pm.test(\"借用状态为 BORROWED\", () => pm.expect(payload.status === \"BORROWED\").to.equal(true));",
                   "}"
                 ]
               }
@@ -2255,7 +2255,7 @@
                   "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(409));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -2298,9 +2298,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"核对可用库存\", () => pm.expect(data.available === Number(pm.collectionVariables.get(\"available\")) - 1).to.equal(true));",
+                  "    pm.test(\"核对可用库存\", () => pm.expect(payload.available === Number(pm.collectionVariables.get(\"available\")) - 1).to.equal(true));",
                   "}"
                 ]
               }
@@ -2365,9 +2365,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"借用状态为 RETURNING\", () => pm.expect(data.status === \"RETURNING\").to.equal(true));",
+                  "    pm.test(\"借用状态为 RETURNING\", () => pm.expect(payload.status === \"RETURNING\").to.equal(true));",
                   "}"
                 ]
               }
@@ -2411,9 +2411,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"核对可用库存\", () => pm.expect(data.available === Number(pm.collectionVariables.get(\"available\")) - 1).to.equal(true));",
+                  "    pm.test(\"核对可用库存\", () => pm.expect(payload.available === Number(pm.collectionVariables.get(\"available\")) - 1).to.equal(true));",
                   "}"
                 ]
               }
@@ -2478,9 +2478,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"借用状态为 RETURNED\", () => pm.expect(data.status === \"RETURNED\").to.equal(true));",
+                  "    pm.test(\"借用状态为 RETURNED\", () => pm.expect(payload.status === \"RETURNED\").to.equal(true));",
                   "}"
                 ]
               }
@@ -2539,7 +2539,7 @@
                   "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(409));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -2582,9 +2582,9 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
-                  "    pm.test(\"核对可用库存\", () => pm.expect(data.available === Number(pm.collectionVariables.get(\"available\")) - 0).to.equal(true));",
+                  "    pm.test(\"核对可用库存\", () => pm.expect(payload.available === Number(pm.collectionVariables.get(\"available\")) - 0).to.equal(true));",
                   "}"
                 ]
               }
@@ -2687,7 +2687,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -2730,7 +2730,7 @@
                   "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(401));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 401) {",
                   "    pm.collectionVariables.unset(\"studentToken\");",
                   "}"
@@ -2791,7 +2791,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -2841,7 +2841,7 @@
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(403));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -2899,7 +2899,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -2942,7 +2942,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -2985,7 +2985,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;"
+                  "const payload = json.data;"
                 ]
               }
             }
@@ -3028,7 +3028,7 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "pm.test(\"统一业务码\", () => pm.expect(json.code).to.eql(200));",
-                  "const data = json.data;",
+                  "const payload = json.data;",
                   "if (pm.response.code === 200) {",
                   "    pm.collectionVariables.unset(\"adminToken\");",
                   "    pm.collectionVariables.unset(\"demoPassword\");",

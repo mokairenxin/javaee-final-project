@@ -4,7 +4,7 @@ defineProps({ person: { type: Object, required: true } })
 <template>
   <span class="avatar">
     <img v-if="person.avatarUrl" :src="person.avatarUrl" alt="用户头像">
-    <template v-else>{{ person.name?.slice(0, 1) }}</template>
+    <template v-else>{{ Array.from(person.name || person.username || '·')[0] }}</template>
   </span>
 </template>
 <style scoped>

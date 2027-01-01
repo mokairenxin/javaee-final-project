@@ -12,8 +12,8 @@ import KitImage from '../components/KitImage.vue'
 import EquipmentForm from '../components/EquipmentForm.vue'
 import LoanForm from '../components/LoanForm.vue'
 
-const admin = computed(() => user.value.role === 1)
 const user = inject('user')
+const admin = computed(() => user.value.role === 1)
 const categories = ref([])
 const editing = ref(null)
 const borrowing = ref(null)

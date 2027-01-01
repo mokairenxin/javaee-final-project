@@ -35,6 +35,18 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ef9a74; outline-offs
 .prose { white-space: pre-wrap; line-height: 1.7; }
 .form-pair { display: grid; gap: 16px; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .commands { min-width: 0; }
+.records { overflow: hidden; }
+.records > div, .records > article {
+  display: grid; gap: 16px; align-items: center; padding: 18px 24px;
+  border-bottom: 1px solid #eeefe9; overflow-wrap: anywhere;
+}
+.records > :last-child { border-bottom: none; }
+.records > .heading { background: #f0f1eb; color: #697168; font-size: 13px; padding-block: 13px; }
+.badge { display: inline-flex; align-items: center; justify-self: start; padding: 4px 10px; font-weight: 600; font-size: 12px; border-radius: 8px; color: #656762; background: #f0f1ed; }
+.badge.good, .badge.BORROWED { color: #286348; background: #e1f2e8; }
+.badge.PENDING { color: #994519; background: var(--tint); }
+.badge.RETURNING { color: #355b89; background: #e4eef8; }
+.badge.REJECTED { color: #ae403a; background: #fde8e6; }
 .app-top { background: #fff; border-bottom: 1px solid var(--line); }
 .bar, .me, .inline, .btn, .icon-btn, .between { display: flex; align-items: center; gap: 12px; }
 .between { justify-content: space-between; flex-wrap: wrap; }
@@ -95,8 +107,8 @@ input::placeholder,textarea::placeholder { color: #949890; }
   .bar nav .lucide { display: none; }
 }
 @media (max-width: 720px) {
-  .pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
-  .pills button { padding: 7px 12px; }
+  .pills { width: 100%; gap: 4px; max-height: 114px; overflow: auto; }
+  .pills button { padding: 7px 6px; font-size: 13px; }
   .commands { width: 100%; gap: 8px; }
   .commands > form { flex: 1; min-width: 0; }
   .commands .btn { padding: 0 11px; }

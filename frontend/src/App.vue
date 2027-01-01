@@ -1,7 +1,7 @@
 <script setup>
 import { inject, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { LogOut, Boxes, LayoutGrid } from 'lucide-vue-next'
+import { LogOut, Boxes, LayoutGrid, ClipboardList, UsersRound } from 'lucide-vue-next'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import { account } from './api/account'
 import { session } from './api/http'
@@ -33,6 +33,8 @@ async function logout() {
           <router-link to="/" aria-label="首页"><Brand /></router-link>
           <nav aria-label="主导航">
             <router-link to="/equipment"><LayoutGrid />{{ user.role === 1 ? '器材管理' : '器材大厅' }}</router-link>
+            <router-link to="/loans"><ClipboardList />{{ user.role === 1 ? '借还管理' : '我的借还' }}</router-link>
+            <router-link v-if="user.role === 1" to="/users"><UsersRound />用户管理</router-link>
             <router-link v-if="user.role === 1" to="/categories"><Boxes />分类管理</router-link>
           </nav>
           <router-link to="/profile" title="个人资料" class="me">

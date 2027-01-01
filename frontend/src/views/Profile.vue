@@ -21,8 +21,7 @@ async function save(file) {
   try {
     if (file) user.value = await account.changeAvatar(file)
     else {
-      await account.changeName(name.value.trim())
-      user.value = await account.current()
+      user.value = await account.changeName(name.value.trim())
       name.value = user.value.name
     }
     ElMessage.success(file ? '头像已更新' : '姓名已保存')

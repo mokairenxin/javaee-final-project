@@ -18,7 +18,7 @@ const busy = ref(false)
 
 const errors = computed(() => ({
   username: /^[a-zA-Z0-9_]{4,24}$/.test(form.username) ? '' : '请输入 4–24 位字母、数字或下划线',
-  password: /^[ -~]{8,32}$/.test(form.password) ? '' : '请输入 8–32 位英文字母、数字或半角符号',
+  password: form.password.trim() && /^[ -~]{8,32}$/.test(form.password) ? '' : '请输入 8–32 位英文字母、数字或半角符号',
   name: !register.value || form.name.trim() ? '' : '请填写姓名'
 }))
 

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 495">
+  <defs>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path stroke="#f9f3de" opacity=".25" d="M1 0v6"/>
+    </pattern>
+    <pattern id="halftone" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle fill="#202825" r="1.4" cx="3" cy="3" opacity=".24"/>
+    </pattern>
+    <path id="star" d="M0 -36 Q4 -4 30 0Q4 4 0 36Q-4 4 -30 0Q-4 -4 0 -36Z"/>
+  </defs>
+  <ellipse cx="344" cy="276" rx="317" ry="130" transform="rotate(-18 344 276)" fill="none" stroke="#9a9f92" stroke-dasharray="5 6" stroke-width="1.6"/>
+  <circle cx="395" cy="267" r="199" fill="#f7d261"/>
+  <circle cx="400" cy="275" r="203" fill="url(#halftone)" opacity=".34"/>
+  <ellipse cx="345" cy="445" rx="243" ry="21" fill="url(#halftone)"/>
+  <g stroke="#202825" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(522 177) rotate(18)" stroke-width="6">
+      <circle r="122" fill="#f2602f"/>
+      <path d="M-80 -92 A122 122 0 1 0 105 -62A111 111 0 1 1 -80 -92" fill="#c83c20" stroke="none"/>
+      <path d="M-118 -31Q-24 8 118 29M-16 -120Q-42 -3 20 119M-93 -79Q24 -7 -67 101M58 -107Q-51 -14 92 78" fill="none"/>
+      <path d="M17 -105Q64 -98 84 -62" stroke="#ff9f70" stroke-width="7" fill="none"/>
+    </g>
+    <g transform="translate(166 218) rotate(-23)">
+      <path d="M-101 39V-17a101 101 0 01202 0v48" fill="none" stroke-width="27"/>
+      <path d="M-101 39V-17a101 101 0 01202 0v48" fill="none" stroke="#82b7ad" stroke-width="17"/>
+      <path d="M-83 -87Q-13 -170 79 -90" fill="none" stroke-width="34"/>
+      <path d="M-83 -87Q-13 -170 79 -90" fill="none" stroke="#459084" stroke-width="24"/>
+      <g stroke-width="5">
+        <rect x="-118" y="3" width="65" height="112" rx="26" fill="#66a89a"/>
+        <rect x="-77" y="0" width="37" height="116" rx="18" fill="#202825"/>
+        <rect x="-73" y="3" width="30" height="110" rx="15" fill="url(#mesh)"/>
+        <path fill="none" d="M-103 113Q-136 207 -47 205T98 246"/>
+      </g>
+    </g>
+    <g transform="translate(329 287) rotate(-11)" stroke-width="5">
+      <path fill="#394643" d="M-172 -83h330q22 0 22 19v136q0 18-20 18h-323q-22 0-22-20V-61q0-22 13-22z"/>
+      <rect x="-170" y="-101" width="67" height="25" rx="6" fill="#f46739"/>
+      <path fill="#fdf6e6" d="M-184 -65Q-184-84 -161-84h96l21-33h110l17 33h75q22 0 22 20v40h-364z"/>
+      <path fill="#202825" d="M-170 -38h47q26 0 26 27v101h-73q-14 0-14-18V-24q0-14 14-14z"/>
+      <path fill="url(#mesh)" d="M-170 -38h47q26 0 26 27v101h-73q-14 0-14-18V-24q0-14 14-14z"/>
+      <rect x="-20" y="-103" width="62" height="20" fill="#313f3a" rx="4"/>
+      <circle cx="145" cy="-54" r="10" fill="#f2602f"/>
+      <circle cx="-148" cy="-54" r="12" fill="#fff"/>
+      <rect x="-84" y="-7" width="247" height="83" rx="7" fill="url(#mesh)" stroke="none"/>
+      <g transform="translate(22 18)">
+        <circle r="105" fill="#fbf4e3"/><circle r="91" fill="#455853"/><circle r="83" fill="none" stroke="#a8baaa" stroke-dasharray="2 7"/>
+        <circle r="69" fill="#1f2724"/><circle r="51" fill="#347367" stroke="#8eb9ad" stroke-width="3"/>
+        <circle r="32" fill="#1e3531"/><circle cx="17" cy="-24" r="14" fill="#e6f3e2" stroke="none"/>
+        <path d="M-33 5Q-27 31 2 35" stroke="#6bbaaa" stroke-width="7" fill="none"/>
+      </g>
+    </g>
+    <g transform="translate(540 377) rotate(13)" stroke-width="4">
+      <path fill="#fbf4e3" d="M-75 -42h150V-9a10 10 0 000 20v31H-75V11a10 10 0 000-20z"/>
+      <path d="M-51 -18h44m-44 15h33m-33 16h40" stroke-width="5"/>
+      <path d="M11 -38V38" stroke-dasharray="3 6" stroke-width="2"/>
+      <circle fill="#70aa96" cx="42" r="20"/><path d="m32 1 8 8L52-7" fill="none"/>
+    </g>
+    <use href="#star" fill="#f2602f" transform="translate(317 76) rotate(10)" stroke-width="3"/>
+    <use href="#star" fill="#fbf4e3" transform="translate(624 336) scale(.58)" stroke-width="4"/>
+    <path d="M87 369l-25 11m46 9-14 26M633 50l16-19m0 34 25-10" stroke-width="6"/>
+  </g>
+</svg>

@@ -9,6 +9,7 @@ out/
 
 # Frontend
 node_modules/
+.npm-cache/
 dist/
 coverage/
 
@@ -40,4 +41,3 @@ uploads/
 *.local
 *.pem
 *.key
-

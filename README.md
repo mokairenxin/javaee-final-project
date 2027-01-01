@@ -16,6 +16,8 @@ JavaEE 课程期末项目。学生可查询器材、提交借用申请、补交�
 
 ## 运行方式
 
+若 Gitee 在克隆时提示身份验证，请在本机通过 Git 凭据管理器完成登录，也可以从仓库页面下载源码。下载的源码压缩包不含提交历史。
+
 项目端口为前端 **5173**、后端 **8080**。前端通过 `/api` 代理访问后端。两种部署方式任选一种。
 
 ```bash
@@ -55,7 +57,7 @@ npm ci
 npm run dev
 ```
 
-在浏览器打开 [http://localhost:5173](http://localhost:5173)。若本机默认 npm 缓存目录不可写，可将安装命令改成 `npm ci --cache ./node_modules/.npm-cache`。构建静态文件用 `npm run build`。
+在浏览器打开 [http://localhost:5173](http://localhost:5173)。若本机默认 npm 缓存目录不可写，可将安装命令改成 `npm ci --cache ./.npm-cache`。构建静态文件用 `npm run build`。
 
 ### Docker Compose 启动
 

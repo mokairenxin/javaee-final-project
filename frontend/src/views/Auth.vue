@@ -1,9 +1,8 @@
 <script setup>
-import { reactive, ref, computed, watch } from 'vue'
+import { reactive, ref, computed, watch, inject } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { User, LockKeyhole, IdCard, ArrowRight, Eye, EyeOff } from 'lucide-vue-next'
 import { ElMessage } from 'element-plus'
-import { inject } from 'vue'
 import { account } from '../api/account'
 import { session } from '../api/http'
 import Brand from '../components/Brand.vue'

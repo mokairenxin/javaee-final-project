@@ -13,9 +13,11 @@ const router = createRouter({
   routes: [
     { path: '/login', component: Auth, meta: { guest: true, title: '登录' } },
     { path: '/register', component: Auth, meta: { guest: true, title: '注册' } },
+    { path: '/equipment', component: () => import('./views/Catalog.vue'), meta: { title: '器材大厅' } },
+    { path: '/categories', component: () => import('./views/Categories.vue'), meta: { title: '分类管理', admin: true } },
     { path: '/profile', component: () => import('./views/Profile.vue'), meta: { title: '个人资料' } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
-    { path: '/', redirect: '/profile' }
+    { path: '/', redirect: '/equipment' }
   ]
 })
 

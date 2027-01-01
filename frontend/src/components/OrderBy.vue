@@ -1,6 +1,6 @@
 <script setup>
 import { ArrowDownNarrowWide, ArrowUpWideNarrow } from 'lucide-vue-next'
-const props = defineProps({ query: Object, options: Object })
+defineProps({ query: Object, options: Object })
 defineEmits(['order'])
 </script>
 <template>

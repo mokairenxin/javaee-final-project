@@ -21,6 +21,20 @@ button:disabled { cursor: not-allowed; opacity: .48; }
 button:focus-visible, a:focus-visible { outline: 3px solid #ef9a74; outline-offset: 3px; }
 .lucide { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.8; }
 .wrap { max-width: 1320px; margin: 0 auto; width: 92%; }
+.bar nav { display: flex; align-self: stretch; gap: clamp(18px, 3.2vw, 56px); margin-left: clamp(16px,5vw,86px); }
+.bar nav a { display: flex; gap: 7px; align-items: center; position: relative; font-size: 15px; color: #64685f; font-weight: 500; white-space: nowrap; }
+.bar nav a.router-link-active, .bar nav a:hover { color: var(--rust); }
+.bar nav a.router-link-active::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--accent); border-radius: 4px; }
+.page-title { margin-bottom: 22px; }
+.page-title small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 9px; white-space: nowrap; }
+.filters { margin-bottom: 20px; }
+.pills { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.pills button { padding: 8px 15px; border-radius: 10px; white-space: nowrap; color: #555e55; }
+.pills button.active { background: var(--ink); color: #fff; }
+.pills button:hover:not(.active) { background: #ecece5; }
+.prose { white-space: pre-wrap; line-height: 1.7; }
+.form-pair { display: grid; gap: 16px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.commands { min-width: 0; }
 .app-top { background: #fff; border-bottom: 1px solid var(--line); }
 .bar, .me, .inline, .btn, .icon-btn, .between { display: flex; align-items: center; gap: 12px; }
 .between { justify-content: space-between; flex-wrap: wrap; }
@@ -74,7 +88,19 @@ input::placeholder,textarea::placeholder { color: #949890; }
 .el-message-box__message { overflow-wrap: anywhere; }
 .el-message { max-width: 94vw; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+@media (max-width: 930px) {
+  .app-top .bar { flex-wrap: wrap; padding: 14px 0 0; gap: 10px; }
+  .bar nav { order: 4; width: 100%; overflow-x: auto; margin: 0; gap: 16px; }
+  .bar nav a { padding: 9px 0 15px; font-size: 14px; }
+  .bar nav .lucide { display: none; }
+}
 @media (max-width: 720px) {
+  .pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
+  .pills button { padding: 7px 12px; }
+  .commands { width: 100%; gap: 8px; }
+  .commands > form { flex: 1; min-width: 0; }
+  .commands .btn { padding: 0 11px; }
+  .form-pair { grid-template-columns: 1fr; }
   .content { padding: 22px 0 46px; }
   .bar { flex-wrap: wrap; min-height: 66px; padding: 14px 0; gap: 8px; }
   .el-dialog { padding: 20px; }

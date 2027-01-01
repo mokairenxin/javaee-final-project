@@ -1,7 +1,7 @@
 <script setup>
 import { inject, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { LogOut } from 'lucide-vue-next'
+import { LogOut, Boxes, LayoutGrid } from 'lucide-vue-next'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import { account } from './api/account'
 import { session } from './api/http'
@@ -31,7 +31,11 @@ async function logout() {
       <header class="app-top">
         <div class="wrap bar">
           <router-link to="/" aria-label="首页"><Brand /></router-link>
-          <router-link to="/profile" class="me">
+          <nav aria-label="主导航">
+            <router-link to="/equipment"><LayoutGrid />{{ user.role === 1 ? '器材管理' : '器材大厅' }}</router-link>
+            <router-link v-if="user.role === 1" to="/categories"><Boxes />分类管理</router-link>
+          </nav>
+          <router-link to="/profile" title="个人资料" class="me">
             <Avatar :person="user" /><span>{{ user.name }}</span>
           </router-link>
           <button class="icon-btn" title="退出登录" aria-label="退出登录" :disabled="busy" @click="logout"><LogOut /></button>

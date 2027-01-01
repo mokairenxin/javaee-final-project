@@ -1,0 +1,48 @@
+server:
+  port: ${SERVER_PORT:8080}
+  address: ${BIND_ADDRESS:127.0.0.1}
+  error:
+    whitelabel:
+      enabled: false
+spring:
+  profiles:
+    default: dev
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/campus_kit?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USER:campus}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 26MB
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      connect-timeout: 1s
+      timeout: 1s
+      repositories:
+        enabled: false
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    arg-name-based-constructor-auto-mapping: true
+kit:
+  jwt-secret: ${JWT_SECRET:}
+  origins: ${FRONTEND_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  uploads: ${UPLOAD_DIR:./uploads}
+  redis-enabled: ${REDIS_ENABLED:false}
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+server:
+  address: 0.0.0.0
+kit:
+  jwt-secret: ${JWT_SECRET}
+  redis-enabled: true

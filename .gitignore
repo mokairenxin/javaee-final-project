@@ -33,3 +33,11 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Runtime files
+uploads/
+.vite/
+*.local
+*.pem
+*.key
+

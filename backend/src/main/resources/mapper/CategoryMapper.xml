@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.campus.kit.mapper.CategoryMapper">
+    <select id="list" resultType="cn.campus.kit.vo.CategoryVO">
+        SELECT id,name,description FROM categories ORDER BY id
+    </select>
+    <select id="find" resultType="cn.campus.kit.vo.CategoryVO">
+        SELECT id,name,description FROM categories WHERE id=#{id}
+    </select>
+    <insert id="insert">
+        INSERT INTO categories(name,description) VALUES(#{name},#{description})
+    </insert>
+    <update id="update">
+        UPDATE categories SET name=#{form.name},description=#{form.description} WHERE id=#{id}
+    </update>
+    <delete id="delete">DELETE FROM categories WHERE id=#{id}</delete>
+</mapper>

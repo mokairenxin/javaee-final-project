@@ -6,6 +6,7 @@ import cn.campus.kit.dto.LoanAction;
 import cn.campus.kit.dto.LoanQuery;
 import cn.campus.kit.dto.LoanRemark;
 import cn.campus.kit.dto.LoanRequest;
+import cn.campus.kit.security.AdminOnly;
 import cn.campus.kit.service.LoanService;
 import cn.campus.kit.vo.LoanVO;
 import jakarta.servlet.http.HttpServletResponse;
@@ -63,11 +64,13 @@ public class LoanController {
         return Result.ok();
     }
 
+    @AdminOnly
     @PutMapping("/{id}/approve")
     public Result<LoanVO> approve(@PathVariable long id, @Valid @RequestBody(required = false) LoanRemark body) {
         return apply(id, LoanAction.APPROVE, body);
     }
 
+    @AdminOnly
     @PutMapping("/{id}/reject")
     public Result<LoanVO> reject(@PathVariable long id, @Valid @RequestBody LoanRemark body) {
         return apply(id, LoanAction.REJECT, body);
@@ -83,6 +86,7 @@ public class LoanController {
         return apply(id, LoanAction.REQUEST_RETURN, body);
     }
 
+    @AdminOnly
     @PutMapping("/{id}/confirmReturn")
     public Result<LoanVO> confirmReturn(@PathVariable long id, @Valid @RequestBody(required = false) LoanRemark body) {
         return apply(id, LoanAction.CONFIRM_RETURN, body);

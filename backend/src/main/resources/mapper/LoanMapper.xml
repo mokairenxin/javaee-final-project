@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.campus.kit.mapper.LoanMapper">
+    <resultMap id="loanDetail" type="cn.campus.kit.vo.LoanVO">
+        <id column="id" property="id"/>
+        <result column="equipment_id" property="equipmentId"/>
+        <result column="user_id" property="userId"/>
+        <result column="quantity" property="quantity"/>
+        <result column="due_date" property="dueDate"/>
+        <result column="purpose" property="purpose"/>
+        <result column="status" property="status"/>
+        <result column="remark" property="remark"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <association property="equipment" javaType="cn.campus.kit.vo.LoanVO$Item">
+            <id column="equipment_id" property="id"/>
+            <result column="item_name" property="name"/>
+            <result column="code" property="code"/>
+            <result column="location" property="location"/>
+            <result column="cover_url" property="coverUrl"/>
+        </association>
+        <association property="user" javaType="cn.campus.kit.vo.LoanVO$Borrower">
+            <id column="user_id" property="id"/>
+            <result column="borrower_name" property="name"/>
+            <result column="username" property="username"/>
+        </association>
+        <collection property="attachments" ofType="cn.campus.kit.vo.LoanVO$Attachment" notNullColumn="file_id">
+            <id column="file_id" property="id"/>
+            <result column="filename" property="name"/>
+        </collection>
+    </resultMap>
+
+    <sql id="rows">
+        FROM loans l
+        JOIN users u ON u.id = l.user_id
+        JOIN equipment e ON e.id = l.equipment_id
+    </sql>
+
+    <sql id="filters">
+        <where>
+            <if test="owner != null">AND l.user_id = #{owner}</if>
+            <if test="q.status != null and q.status != ''">AND l.status = #{q.status}</if>
+            <bind name="pattern" value="q.likePattern()"/>
+            <if test="pattern != null">
+                AND (e.name LIKE #{pattern} ESCAPE '!'
+                  OR e.code LIKE #{pattern} ESCAPE '!'
+                  OR u.name LIKE #{pattern} ESCAPE '!'
+                  OR u.username LIKE #{pattern} ESCAPE '!')
+            </if>
+        </where>
+    </sql>
+
+    <sql id="ordering">
+        ORDER BY
+        <if test="q.sort == 'dueDate'">
+            l.due_date <choose><when test="q.order == 'asc'">ASC</when><otherwise>DESC</otherwise></choose>,
+        </if>
+        l.id <choose><when test="q.order == 'asc'">ASC</when><otherwise>DESC</otherwise></choose>
+    </sql>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*) <include refid="rows"/> <include refid="filters"/>
+    </select>
+
+    <sql id="selectDetail">
+        SELECT l.id, l.user_id, l.equipment_id, l.quantity, l.due_date, l.purpose,
+               l.status, l.remark, l.created_at, l.updated_at,
+               e.name AS item_name, e.code, e.location, e.cover_url,
+               u.name AS borrower_name, u.username, a.id AS file_id, a.name AS filename
+        <include refid="rows"/>
+        LEFT JOIN attachments a ON a.loan_id = l.id
+    </sql>
+
+    <!-- 先按借用单主键分页，再展开一对多附件，避免一张单的附件被分页截断。 -->
+    <select id="search" resultMap="loanDetail" resultOrdered="true">
+        <include refid="selectDetail"/>
+        JOIN (
+            SELECT l.id
+            <include refid="rows"/>
+            <include refid="filters"/>
+            <include refid="ordering"/>
+            LIMIT #{limit} OFFSET #{offset}
+        ) page_ids ON page_ids.id = l.id
+        <include refid="ordering"/>, a.id
+    </select>
+
+    <select id="detail" resultMap="loanDetail">
+        <include refid="selectDetail"/>
+        WHERE l.id = #{id}
+        ORDER BY a.id
+    </select>
+
+    <select id="lockLoan" resultType="cn.campus.kit.entity.Loan">
+        SELECT id, user_id, equipment_id, quantity, due_date, purpose, status
+        FROM loans WHERE id = #{id} FOR UPDATE
+    </select>
+
+    <select id="lockAvailable" resultType="int">
+        SELECT available FROM equipment WHERE id = #{id} FOR UPDATE
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO loans (user_id, equipment_id, quantity, due_date, purpose)
+        VALUES (#{userId}, #{equipmentId}, #{quantity}, #{dueDate}, #{purpose})
+    </insert>
+
+    <update id="edit">
+        UPDATE loans SET equipment_id = #{equipmentId}, quantity = #{quantity},
+                         due_date = #{dueDate}, purpose = #{purpose}
+        WHERE id = #{id} AND user_id = #{userId} AND status = 'PENDING'
+    </update>
+
+    <delete id="deletePending">
+        DELETE FROM loans WHERE id = #{id} AND status = 'PENDING'
+    </delete>
+
+    <update id="transition">
+        UPDATE loans SET status = #{to}, remark = #{remark}
+        WHERE id = #{id} AND status = #{from}
+    </update>
+
+    <!-- 即使不同借用单同时审批，余量不足时也不会减成负数。 -->
+    <update id="takeStock">
+        UPDATE equipment SET available = available - #{quantity}
+        WHERE id = #{equipmentId} AND available >= #{quantity}
+    </update>
+
+    <update id="restoreStock">
+        UPDATE equipment SET available = available + #{quantity}
+        WHERE id = #{equipmentId} AND available + #{quantity} &lt;= total
+    </update>
+</mapper>

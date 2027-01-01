@@ -2,6 +2,10 @@
 
 JavaEE 课程期末项目。学生可查询器材、提交借用申请、补交附件和申请归还。管理员维护器材与分类，办理出借和验收，管理学生账号，按条件导出借还台账。
 
+[后端源码](https://gitee.com/mokairenxin/javaee-final-project/tree/main/backend/src/main/java/cn/campus/kit) · [前端源码](https://gitee.com/mokairenxin/javaee-final-project/tree/main/frontend/src) · [数据库脚本](https://gitee.com/mokairenxin/javaee-final-project/blob/main/database/init.sql) · [接口集合](https://gitee.com/mokairenxin/javaee-final-project/blob/main/docs/CampusKit.postman_collection.json) · [开发记录](https://gitee.com/mokairenxin/javaee-final-project/blob/main/docs/development.md)
+
+若 Gitee 提示登录，可在 [GitHub 备用仓库](https://github.com/mokairenxin/javaee-final-project) 获取同版本代码，或直接浏览[完整提交历史](https://github.com/mokairenxin/javaee-final-project/commits/main/)。
+
 ![学生端器材大厅](docs/catalog.png)
 
 ## 技术路线
@@ -16,7 +20,12 @@ JavaEE 课程期末项目。学生可查询器材、提交借用申请、补交�
 
 ## 运行方式
 
-若 Gitee 在克隆时提示身份验证，请在本机通过 Git 凭据管理器完成登录，也可以从仓库页面下载源码。下载的源码压缩包不含提交历史。
+若 Gitee 在克隆时提示身份验证，可登录 Gitee 或执行下列备用命令。两种方式均可保留提交记录。
+
+```bash
+git clone https://github.com/mokairenxin/javaee-final-project.git
+cd javaee-final-project
+```
 
 项目端口为前端 **5173**、后端 **8080**。前端通过 `/api` 代理访问后端。两种部署方式任选一种。
 

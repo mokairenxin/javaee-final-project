@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.campus.kit.mapper.AttachmentMapper">
+    <select id="find" resultType="cn.campus.kit.entity.Attachment">
+        SELECT a.id,l.user_id,a.name,a.storage_key FROM attachments a
+        JOIN loans l ON l.id=a.loan_id WHERE a.id=#{id}
+    </select>
+    <select id="keys" resultType="string">SELECT storage_key FROM attachments WHERE loan_id=#{loanId}</select>
+    <insert id="insert">
+        INSERT INTO attachments(loan_id,name,storage_key) VALUES (#{loanId},#{name},#{key})
+    </insert>
+</mapper>

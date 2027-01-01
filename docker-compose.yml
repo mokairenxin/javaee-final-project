@@ -1,0 +1,51 @@
+name: campus-kit
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: campus_kit
+      MYSQL_USER: campus
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Please set DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Please set MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Shanghai
+    volumes:
+      - data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --protocol=tcp -h127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD -D campus_kit -e 'select id from users limit 1' >/dev/null"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  backend:
+    build: ./backend
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: mysql
+      DB_USER: campus
+      DB_PASSWORD: ${DB_PASSWORD:?Please set DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Please set JWT_SECRET}
+      REDIS_HOST: redis
+      TZ: Asia/Shanghai
+    volumes:
+      - uploads:/app/uploads
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      mysql: { condition: service_healthy }
+      redis: { condition: service_healthy }
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - backend
+volumes:
+  data:
+  uploads:

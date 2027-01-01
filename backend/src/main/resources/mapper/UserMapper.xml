@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.campus.kit.mapper.UserMapper">
+    <sql id="profile">id, username, name, role, enabled, avatar_url</sql>
+    <select id="find" resultType="cn.campus.kit.entity.User">
+        SELECT <include refid="profile"/>, password, token_version FROM users WHERE id=#{id}
+    </select>
+    <select id="findByUsername" resultType="cn.campus.kit.entity.User">
+        SELECT <include refid="profile"/>, password, token_version FROM users WHERE username=#{username}
+    </select>
+    <select id="list" resultType="cn.campus.kit.vo.UserVO">
+        SELECT <include refid="profile"/> FROM users
+        <if test="keyword != null and keyword != ''">
+            WHERE username LIKE CONCAT('%',#{keyword},'%') OR name LIKE CONCAT('%',#{keyword},'%')
+        </if>
+        ORDER BY id <choose><when test="order=='asc'">ASC</when><otherwise>DESC</otherwise></choose>
+    </select>
+    <insert id="insert">
+        INSERT INTO users(username,name,password,role) VALUES (#{username},#{name},#{password},0)
+    </insert>
+    <update id="rename">UPDATE users SET name=#{name} WHERE id=#{id}</update>
+    <update id="revoke">UPDATE users SET token_version=token_version+1 WHERE id=#{id}</update>
+    <update id="setEnabled">
+        UPDATE users SET enabled=#{enabled}, token_version=token_version+1 WHERE id=#{id} AND role=0
+    </update>
+    <select id="lockAvatar" resultType="string">SELECT avatar_url FROM users WHERE id=#{id} FOR UPDATE</select>
+    <update id="updateAvatar">UPDATE users SET avatar_url=#{url} WHERE id=#{id}</update>
+</mapper>

@@ -3,7 +3,7 @@ package cn.campus.kit.entity;
 /** 借用单的持久化状态及报表文字。 */
 public enum LoanStatus {
     PENDING("待审批"), BORROWED("借用中"), RETURNING("待验收"),
-    RETURNED("已归还"), REJECTED("已拒绝"), CANCELLED("已取消");
+    RETURNED("已归还"), REJECTED("已驳回"), CANCELLED("已撤回");
 
     private final String label;
 

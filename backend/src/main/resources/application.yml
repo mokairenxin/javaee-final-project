@@ -5,6 +5,9 @@ server:
     whitelabel:
       enabled: false
 spring:
+  jackson:
+    deserialization:
+      accept-float-as-int: false
   profiles:
     default: dev
   datasource:

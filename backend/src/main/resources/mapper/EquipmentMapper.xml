@@ -15,10 +15,11 @@
     <select id="search" resultType="cn.campus.kit.vo.EquipmentVO">
         <include refid="detail"/>
         <where>
-            <if test="keyword!=null and keyword!=''">
-                AND (e.name LIKE CONCAT('%',#{keyword},'%')
-                    OR e.code LIKE CONCAT('%',#{keyword},'%')
-                    OR e.location LIKE CONCAT('%',#{keyword},'%'))
+            <bind name="pattern" value="@cn.campus.kit.common.SearchTerm@pattern(keyword)"/>
+            <if test="pattern != null">
+                AND (e.name LIKE #{pattern} ESCAPE '!'
+                    OR e.code LIKE #{pattern} ESCAPE '!'
+                    OR e.location LIKE #{pattern} ESCAPE '!')
             </if>
             <if test="categoryId!=null">AND e.category_id=#{categoryId}</if>
             <if test="onlyAvailable!=null and onlyAvailable">AND e.available &gt; 0</if>
@@ -29,7 +30,8 @@
             <when test="sort=='available'">e.available</when>
             <otherwise>e.id</otherwise>
         </choose>
-        <choose><when test="order=='desc'">DESC</when><otherwise>ASC</otherwise></choose>, e.id
+        <choose><when test="order=='desc'">DESC</when><otherwise>ASC</otherwise></choose>
+        <if test="sort=='name' or sort=='available'">, e.id</if>
     </select>
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO equipment(name,code,category_id,total,available,location,description)

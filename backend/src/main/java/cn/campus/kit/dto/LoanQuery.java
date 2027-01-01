@@ -1,5 +1,6 @@
 package cn.campus.kit.dto;
 
+import cn.campus.kit.common.SearchTerm;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
@@ -12,9 +13,6 @@ public record LoanQuery(
 ) {
     /** 关键字中的 SQL 通配符视为普通文本，与 XML 中的 ESCAPE '!' 成对使用。 */
     public String likePattern() {
-        if (keyword == null || keyword.isBlank()) {
-            return null;
-        }
-        return "%" + keyword.strip().replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
+        return SearchTerm.pattern(keyword);
     }
 }

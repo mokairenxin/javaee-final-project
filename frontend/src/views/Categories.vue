@@ -16,7 +16,7 @@ const { load, failed, rows, loading, query } = useList(async () => {
   return { list, total: list.length }
 }, {}, 100)
 
-// 分类是器材表单的全量选项，最多 100 项，复用后在本地排序、分页。
+// 分类列表同时是器材表单的选项，在本地排序和分页。
 const page = reactive({ pageNum: 1, pageSize: 9 })
 const cards = computed(() => {
   const sign = query.order === 'asc' ? 1 : -1

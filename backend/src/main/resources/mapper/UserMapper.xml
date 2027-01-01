@@ -10,8 +10,9 @@
     </select>
     <select id="list" resultType="cn.campus.kit.vo.UserVO">
         SELECT <include refid="profile"/> FROM users
-        <if test="keyword != null and keyword != ''">
-            WHERE username LIKE CONCAT('%',#{keyword},'%') OR name LIKE CONCAT('%',#{keyword},'%')
+        <bind name="pattern" value="@cn.campus.kit.common.SearchTerm@pattern(keyword)"/>
+        <if test="pattern != null">
+            WHERE username LIKE #{pattern} ESCAPE '!' OR name LIKE #{pattern} ESCAPE '!'
         </if>
         ORDER BY id <choose><when test="order=='asc'">ASC</when><otherwise>DESC</otherwise></choose>
     </select>
